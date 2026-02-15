@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Irrigation & Crop Planning Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="features.css">
+    <link rel="stylesheet" href="pdf_styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>🌾 <span data-i18n="appTitle">SmartAgri</span></h1>
+                <p data-i18n="appTagline">Intelligent Farming Solutions</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home" data-i18n="navHome">Home</a></li>
+                    <li><a href="#planner" data-i18n="navPlanner">Crop Planner</a></li>
+                    <li><a href="#about" data-i18n="navAbout">About</a></li>
+                    <li><a href="#impact" data-i18n="navImpact">Impact</a></li>
+                    <li>
+                        <button id="voice rapid-mic" class="mic-button" onclick="toggleVoiceAssistant()" title="Speak to SmartAgri">
+                            🎙️
+                        </button>
+                    </li>
+                    <li>
+                        <select id="languageSelector" onchange="changeLanguage(this.value)">
+                            <option value="en">English</option>
+                            <option value="hi">हिंदी (Hindi)</option>
+                            <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        </select>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background-slider">
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+            <div class="hero-slide"></div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h2 data-i18n="heroTitle">Save Water. Grow Smart. Earn More.</h2>
+                <p data-i18n="heroSubtitle">Get personalized crop recommendations and irrigation schedules based on your location, soil type, and weather conditions.</p>
+                <a href="#planner" class="cta-button" data-i18n="ctaButton">Start Planning Now →</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat-card">
+                    <h3 data-i18n="statWaterVal">40%</h3>
+                    <p data-i18n="statWaterText">Water Savings</p>
+                </div>
+                <div class="stat-card">
+                    <h3 data-i18n="statYieldVal">30%</h3>
+                    <p data-i18n="statYieldText">Yield Increase</p>
+                </div>
+                <div class="stat-card">
+                    <h3 data-i18n="statProfitVal">50%</h3>
+                    <p data-i18n="statProfitText">Profit Growth</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Planner Section -->
+    <section id="planner" class="planner">
+        <div class="container">
+            <h2 class="section-title">🌱 <span data-i18n="plannerTitle">Crop Planning Assistant</span></h2>
+            <p class="section-subtitle" data-i18n="plannerSubtitle">Enter your farm details to get personalized recommendations</p>
+
+            <!-- Input Form -->
+            <div class="planner-grid">
+                <div class="input-section">
+                    <div class="form-card">
+                        <h3 data-i18n="formTitle">📍 Farm Details</h3>
+                        
+                        <div class="form-group">
+                            <label for="location" data-i18n="labelLocation">Location (State)</label>
+                            <select id="location" required>
+                                <option value="" data-i18n="selectState">Select State</option>
+                                <option value="punjab">Punjab</option>
+                                <option value="haryana">Haryana</option>
+                                <option value="uttar-pradesh">Uttar Pradesh</option>
+                                <option value="maharashtra">Maharashtra</option>
+                                <option value="karnataka">Karnataka</option>
+                                <option value="tamil-nadu">Tamil Nadu</option>
+                                <option value="kerala">Kerala</option>
+                                <option value="west-bengal">West Bengal</option>
+                                <option value="rajasthan">Rajasthan</option>
+                                <option value="gujarat">Gujarat</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="soilType" data-i18n="labelSoil">Soil Type</label>
+                            <select id="soilType" required>
+                                <option value="" data-i18n="selectSoil">Select Soil Type</option>
+                                <option value="alluvial">Alluvial (River Soil)</option>
+                                <option value="black">Black (Cotton Soil)</option>
+                                <option value="red">Red Soil</option>
+                                <option value="laterite">Laterite Soil</option>
+                                <option value="sandy">Sandy Soil</option>
+                                <option value="clay">Clay Soil</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="season" data-i18n="labelSeason">Current Season</label>
+                            <select id="season" required>
+                                <option value="" data-i18n="selectSeason">Select Season</option>
+                                <option value="kharif">Kharif (Monsoon: Jun-Oct)</option>
+                                <option value="rabi">Rabi (Winter: Nov-Mar)</option>
+                                <option value="zaid">Zaid (Summer: Apr-Jun)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="waterAvailability" data-i18n="labelWater">Water Availability</label>
+                            <select id="waterAvailability" required>
+                                <option value="" data-i18n="selectWater">Select Water Level</option>
+                                <option value="high">High (Canal/Well)</option>
+                                <option value="medium">Medium (Rainfed + Irrigation)</option>
+                                <option value="low">Low (Rainfed Only)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="farmSize" data-i18n="labelFarmSize">Farm Size (Acres)</label>
+                            <input type="number" id="farmSize" placeholder="Enter farm size" min="0.5" step="0.5" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="temperature" data-i18n="labelTemp">Current Temperature (°C)</label>
+                            <input type="number" id="temperature" placeholder="Enter temperature" min="0" max="50" required>
+                        </div>
+
+                        <button onclick="generateRecommendation()" class="submit-button" data-i18n="btnRecommend">
+                            Get Recommendations 🚀
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section" id="resultsSection" style="display: none;">
+                    <div class="result-card">
+                        <h3>🌾 <span data-i18n="resultCrops">Recommended Crops</span></h3>
+                        <div id="cropRecommendations"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>💧 <span data-i18n="resultIrrigation">Irrigation Schedule</span></h3>
+                        <div id="irrigationSchedule"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>🌿 <span data-i18n="resultFertilizer">Fertilizer Recommendations</span></h3>
+                        <div id="fertilizerAdvice"></div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>📊 <span data-i18n="resultReturns">Estimated Returns</span></h3>
+                        <div id="estimatedReturns"></div>
+                        <div class="chart-container">
+                            <canvas id="priceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="result-card water-efficiency">
+                        <h3>💦 <span data-i18n="resultEfficiency">Water Efficiency Score</span></h3>
+                        <div id="waterEfficiency"></div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button onclick="downloadPDF()" class="pdf-button" data-i18n="btnDownloadPDF">
+                            📄 Download Crop Plan
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About <span data-i18n="appTitle">SmartAgri</span></h2>
+            <div class="about-grid">
+                <div class="about-card">
+                    <div class="icon">🎯</div>
+                    <h3 data-i18n="aboutMissionTitle">Our Mission</h3>
+                    <p data-i18n="aboutMissionText">Empower farmers with data-driven insights to optimize water usage, increase crop yield, and maximize profits through intelligent crop planning.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon">🔬</div>
+                    <h3 data-i18n="aboutWorksTitle">How It Works</h3>
+                    <p data-i18n="aboutWorksText">Our system analyzes your location, soil type, season, and water availability to recommend the best crops and irrigation practices using proven agricultural science.</p>
+                </div>
+                <div class="about-card">
+                    <div class="icon">🌍</div>
+                    <h3 data-i18n="aboutImpactTitle">Environmental Impact</h3>
+                    <p data-i18n="aboutImpactText">By optimizing water usage and crop selection, we help conserve water resources and promote sustainable farming practices across India.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section id="impact" class="impact">
+        <div class="container">
+            <h2 class="section-title" data-i18n="impactTitle">Real-World Impact</h2>
+            <div class="impact-grid">
+                <div class="impact-item">
+                    <h3 data-i18n="impactWaterTitle">🌊 Water Conservation</h3>
+                    <p data-i18n="impactWaterText">Smart irrigation reduces water waste by up to 40%, helping farmers in water-scarce regions.</p>
+                </div>
+                <div class="impact-item">
+                    <h3 data-i18n="impactYieldTitle">📈 Increased Yield</h3>
+                    <p data-i18n="impactYieldText">Right crop selection based on soil and climate improves yield by 25-30%.</p>
+                </div>
+                <div class="impact-item">
+                    <h3 data-i18n="impactProfitTitle">💰 Better Profits</h3>
+                    <p data-i18n="impactProfitText">Optimized farming practices lead to 50% increase in net income for small farmers.</p>
+                </div>
+                <div class="impact-item">
+                    <h3 data-i18n="impactSustTitle">🌱 Sustainable Farming</h3>
+                    <p data-i18n="impactSustText">Reduces chemical fertilizer use and promotes organic farming methods.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>🌾 <span data-i18n="appTitle">SmartAgri</span></h4>
+                    <p data-i18n="footerTagline">Intelligent farming for a sustainable future</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footerLinks">Quick Links</h4>
+                    <ul>
+                        <li><a href="#home" data-i18n="navHome">Home</a></li>
+                        <li><a href="#planner" data-i18n="navPlanner">Crop Planner</a></li>
+                        <li><a href="#about" data-i18n="navAbout">About</a></li>
+                        <li><a href="#impact" data-i18n="navImpact">Impact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4 data-i18n="footerContact">Contact</h4>
+                    <p>Email: info@smartagri.com</p>
+                    <p>Phone: +91 98765 43210</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 SmartAgri. <span data-i18n="footerCopy">Empowering Farmers with Technology.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Voice Feedback Toast -->
+    <div id="voiceFeedback" class="voice-feedback"></div>
+
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+    <script src="script.js"></script>
+    <script src="voice_assistant.js"></script>
+    <script src="charts.js"></script>
+    <script src="pdf_generator.js"></script>
+</body>
+</html>
